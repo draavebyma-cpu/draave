@@ -198,6 +198,10 @@
             border-left: 1px solid #e8ded2;
         }
 
+        .menu-variants[hidden] {
+            display: none;
+        }
+
         .menu-panel .menu-variants .menu-variant-link {
             width: 100%;
             display: flex;
@@ -212,9 +216,19 @@
             transition: padding-left 0.3s ease, color 0.3s ease;
         }
 
-        .menu-panel .menu-variants .menu-variant-link:hover {
+        .menu-panel .menu-variants a.menu-variant-link:hover {
             padding-left: 22px;
             color: #806344;
+        }
+
+        .menu-panel .menu-variants .menu-variant-link.unavailable {
+            cursor: default;
+            opacity: 0.72;
+        }
+
+        .menu-coming-soon {
+            font-size: 12px;
+            white-space: nowrap;
         }
 
         .menu-panel .menu-variants .menu-variant-link > span:first-child {

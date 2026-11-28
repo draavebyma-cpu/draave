@@ -278,10 +278,6 @@ function buildShawlMenu(panelId, gender) {
 
     });
 
-    function money(product) {
-        return "Rs. " + product.price.toLocaleString("en-US");
-    }
-
     function pageLink(id) {
         return "collection.html?c=" + id;
     }
@@ -291,42 +287,55 @@ function buildShawlMenu(panelId, gender) {
     groups.forEach(function (group) {
 
         const items = group.items;
+        const colors = [];
 
-        // Only one shawl in this group -> a single row, no colour list
-        if (items.length === 1) {
+        items.forEach(function (product) {
+            (product.variantColors || [product.color || product.name]).forEach(function (color) {
+                if (colors.indexOf(color) === -1) {
+                    colors.push(color);
+                }
+            });
+        });
+
+        // A single shawl without configured color choices -> a single row
+        if (items.length === 1 && colors.length === 1) {
 
             const product = items[0];
 
             html +=
                 "<li><a class=\"menu-page-link\" href=\"" + pageLink(product.id) + "\">" +
                 "<span>" + product.name + "</span>" +
-                "<span class=\"menu-price\">" + money(product) + "</span>" +
                 "<span class=\"menu-arrow\">&rsaquo;</span></a></li>";
 
             return;
 
         }
 
-        // More than one colour -> one row for the shawl, colours underneath
-        const samePrice = items.every(function (product) {
-            return product.price === items[0].price;
-        });
-
+        // Color choices -> one row that expands to show each color
         html +=
             "<li class=\"menu-group\">" +
-            "<a class=\"menu-page-link\" href=\"" + pageLink(items[0].id) + "\">" +
+            "<button class=\"menu-page-link menu-group-toggle\" type=\"button\" aria-expanded=\"false\">" +
             "<span>" + group.name + "</span>" +
-            (samePrice ? "<span class=\"menu-price\">" + money(items[0]) + "</span>" : "") +
-            "<span class=\"menu-arrow\">&rsaquo;</span></a>" +
-            "<ul class=\"menu-variants\">";
+            "<span class=\"menu-arrow\">&rsaquo;</span></button>" +
+            "<ul class=\"menu-variants\" hidden>";
 
-        items.forEach(function (product) {
+        colors.forEach(function (color) {
 
-            html +=
-                "<li><a class=\"menu-variant-link\" href=\"" + pageLink(product.id) + "\">" +
-                "<span>" + (product.color || product.name) + "</span>" +
-                (samePrice ? "" : "<span class=\"menu-price\">" + money(product) + "</span>") +
-                "<span class=\"menu-arrow\">&rsaquo;</span></a></li>";
+            const product = items.find(function (item) {
+                return (item.color || item.name) === color;
+            });
+
+            if (product) {
+                html +=
+                    "<li><a class=\"menu-variant-link\" href=\"" + pageLink(product.id) + "\">" +
+                    "<span>" + color + "</span>" +
+                    "<span class=\"menu-arrow\">&rsaquo;</span></a></li>";
+            } else {
+                html +=
+                    "<li><span class=\"menu-variant-link unavailable\" aria-disabled=\"true\">" +
+                    "<span>" + color + "</span>" +
+                    "<span class=\"menu-coming-soon\">Coming soon</span></span></li>";
+            }
 
         });
 
@@ -340,6 +349,21 @@ function buildShawlMenu(panelId, gender) {
 
 buildShawlMenu("women-shawls", "women");
 buildShawlMenu("men-shawls", "men");
+
+document.querySelectorAll(".menu-group-toggle").forEach(function (toggle) {
+
+    toggle.addEventListener("click", function () {
+
+        const variants = toggle.nextElementSibling;
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+        toggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        toggle.querySelector(".menu-arrow").innerHTML = isOpen ? "&rsaquo;" : "&darr;";
+        variants.hidden = isOpen;
+
+    });
+
+});
 
 
 // ==========================================

@@ -23,7 +23,6 @@ const breadcrumbEl = document.getElementById("breadcrumb");
 const titleEl = document.getElementById("collectionTitle");
 const textEl = document.getElementById("collectionText");
 const galleryEl = document.getElementById("gallery");
-const moreEl = document.getElementById("moreShawls");
 
 function genderLabel(gender) {
 
@@ -310,12 +309,23 @@ function buildPhotoCard(shawl, file, number) {
 
 if (single) {
 
-    // The main card picture, big, at the top
+    const pictureFiles = [single.card].concat(single.images);
+    const detailLayout = document.createElement("div");
+    detailLayout.className = "product-detail-layout";
+
+    const visuals = document.createElement("div");
+    visuals.className = "product-visuals";
+
+    // Boxed thumbnails sit beside the main image on desktop.
+    const thumbnails = document.createElement("div");
+    thumbnails.className = "product-thumbnails";
+
+    // The main picture, big, at the top
     const hero = document.createElement("div");
     hero.className = "product-hero";
 
     const heroImg = document.createElement("img");
-    heroImg.src = shawlImagePath(single, single.card);
+    heroImg.src = shawlImagePath(single, pictureFiles[0]);
     heroImg.alt = single.name;
 
     hero.addEventListener("click", function () {
@@ -323,9 +333,50 @@ if (single) {
     });
 
     hero.appendChild(heroImg);
-    galleryEl.appendChild(hero);
 
-    // Name, price and the order button
+    pictureFiles.forEach(function (file, index) {
+
+        const thumbnail = document.createElement("button");
+        thumbnail.type = "button";
+        thumbnail.className = "product-thumbnail";
+        thumbnail.setAttribute("aria-label", "Show photo " + (index + 1));
+
+        if (index === 0) {
+            thumbnail.classList.add("active");
+        }
+
+        const thumbImg = document.createElement("img");
+        thumbImg.src = shawlImagePath(single, file);
+        thumbImg.alt = single.name + " photo " + (index + 1);
+        thumbImg.loading = "lazy";
+
+        thumbImg.addEventListener("error", function () {
+            thumbnail.remove();
+        });
+
+        thumbnail.appendChild(thumbImg);
+
+        thumbnail.addEventListener("click", function () {
+
+            thumbnails.querySelectorAll(".product-thumbnail").forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            thumbnail.classList.add("active");
+            heroImg.src = shawlImagePath(single, file);
+            heroImg.alt = thumbImg.alt;
+
+        });
+
+        thumbnails.appendChild(thumbnail);
+
+    });
+
+    visuals.appendChild(thumbnails);
+    visuals.appendChild(hero);
+    detailLayout.appendChild(visuals);
+
+    // Product details
     const buy = document.createElement("div");
     buy.className = "product-buy";
 
@@ -336,27 +387,17 @@ if (single) {
     buyPrice.className = "product-price";
     buyPrice.innerText = priceText(single.price);
 
+    const details = document.createElement("p");
+    details.className = "product-description";
+    details.innerText =
+        (single.description || "A carefully selected shawl for your collection.") +
+        " For exact size, dimensions, and care details, please contact us before ordering.";
+
     buy.appendChild(buyTitle);
     buy.appendChild(buyPrice);
-    buy.appendChild(orderButton(single));
-    galleryEl.appendChild(buy);
-
-    // The other pictures, under the card picture
-    const sub = document.createElement("h2");
-    sub.className = "product-subtitle";
-    sub.innerText = "All photos";
-    galleryEl.appendChild(sub);
-
-    const photos = document.createElement("div");
-    photos.className = "gallery product-photos";
-
-    single.images.forEach(function (file, index) {
-
-        photos.appendChild(buildPhotoCard(single, file, index + 1));
-
-    });
-
-    galleryEl.appendChild(photos);
+    buy.appendChild(details);
+    detailLayout.appendChild(buy);
+    galleryEl.appendChild(detailLayout);
 
 } else if (shawls.length === 0) {
 
@@ -378,39 +419,3 @@ if (single) {
 }
 
 
-// ==========================================
-// 7. "MORE SHAWLS" LINKS AT THE BOTTOM
-// ==========================================
-
-["women", "men"].forEach(function (gender) {
-
-    const group = document.createElement("div");
-    group.className = "more-group";
-
-    const heading = document.createElement("h3");
-    heading.innerText = genderLabel(gender) + " Shawls";
-    group.appendChild(heading);
-
-    Object.keys(collections).forEach(function (id) {
-
-        const shawl = collections[id];
-
-        if (shawl.gender === gender) {
-
-            const link = document.createElement("a");
-            link.href = "collection.html?c=" + id;
-            link.innerText = shawl.name + " - " + priceText(shawl.price);
-
-            if (id === key) {
-                link.className = "active";
-            }
-
-            group.appendChild(link);
-
-        }
-
-    });
-
-    moreEl.appendChild(group);
-
-});

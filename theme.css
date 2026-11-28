@@ -745,49 +745,6 @@ footer {
     color: var(--pearl);
 }
 
-/* Links to the other shawls */
-.more-shawls {
-    background-color: var(--pearl);
-    border-top: 1px solid var(--line);
-    padding: 70px 5%;
-    text-align: center;
-}
-
-.more-shawls h2 {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 36px;
-    font-weight: 600;
-}
-
-.more-group {
-    margin-top: 28px;
-}
-
-.more-group h3 {
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--dusty-rose);
-    margin-bottom: 12px;
-}
-
-.more-group a {
-    display: inline-block;
-    margin: 5px;
-    padding: 10px 20px;
-    border: 1px solid var(--rose-line);
-    font-size: 14px;
-    color: var(--plum-text);
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.more-group a:hover,
-.more-group a.active {
-    background-color: var(--rosewood);
-    border-color: var(--rosewood);
-    color: var(--pearl);
-}
-
 /* Big picture viewer */
 .lightbox {
     position: fixed;
@@ -976,24 +933,77 @@ footer {
    ONE SHAWL (its card picture, then its other pictures)
 ===================================================== */
 
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+}
+
+.product-visuals {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+}
+
 .product-hero {
-    max-width: 520px;
-    margin: 0 auto 34px;
+    min-width: 0;
+    margin: 0;
     cursor: zoom-in;
 }
 
 .product-hero img {
     width: 100%;
+    max-height: 76vh;
+    min-height: 420px;
     display: block;
+    object-fit: contain;
+    background: var(--pearl);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 14px 40px rgba(91, 59, 64, 0.14);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(91, 59, 64, 0.1);
+}
+
+.product-thumbnails {
+    max-height: 76vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 4px 2px 2px;
+    scrollbar-width: thin;
+}
+
+.product-thumbnail {
+    flex: 0 0 96px;
+    width: 100%;
+    height: 96px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--pearl);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-thumbnail.active {
+    border: 2px solid var(--dusty-rose);
+}
+
+.product-thumbnail img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 5px;
 }
 
 .product-buy {
-    max-width: 520px;
-    margin: 0 auto 56px;
-    text-align: center;
+    max-width: none;
+    margin: 0;
+    text-align: left;
 }
 
 .product-buy h2 {
@@ -1007,6 +1017,13 @@ footer {
 .product-buy .product-price {
     font-size: 22px;
     margin-bottom: 18px;
+}
+
+.product-description {
+    max-width: 560px;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.8;
 }
 
 .product-subtitle {
@@ -1042,9 +1059,39 @@ footer {
         padding: 20px 4% 60px;
     }
 
-    .product-hero,
-    .product-buy {
-        max-width: 100%;
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .product-visuals {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .product-hero {
+        grid-row: 1;
+    }
+
+    .product-hero img {
+        max-height: 68vh;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-thumbnails {
+        grid-row: 2;
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 2px 2px 8px;
+    }
+
+    .product-thumbnail {
+        flex: 0 0 68px;
+        width: 68px;
+        height: 82px;
     }
 
     .product-buy h2 {

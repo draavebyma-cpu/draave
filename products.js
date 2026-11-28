@@ -136,6 +136,63 @@ const collections = {
         ]
     },
 
+    "luxe-noir-black": {
+        id: "luxe-noir-black",
+        gender: "women",
+        name: "Luxe Noir Shawl (Black)",
+        group: "Luxe Noir Shawl",
+        color: "Black",
+        variantColors: ["Black", "White", "Blue"],
+        price: 2950,
+        folder: "luxe-noir",
+        card: "luxe-noir-black-card.png",
+        description: "Black women's shawl with an ornate gold-toned border and fringe.",
+        images: [
+            "luxe-noir-black-detail-1.png",
+            "luxe-noir-black-detail-2.png",
+            "luxe-noir-black-detail-3.png",
+            "luxe-noir-black-detail-4.png",
+        ]
+    },
+
+    "luxe-noir-blue": {
+        id: "luxe-noir-blue",
+        gender: "women",
+        name: "Luxe Noir Shawl (Blue)",
+        group: "Luxe Noir Shawl",
+        color: "Blue",
+        variantColors: ["Black", "White", "Blue"],
+        price: 2950,
+        folder: "luxe-noir-blue",
+        card: "luxe-noir-blue-card.png",
+        description: "Blue women's shawl with an ornate gold-toned border and fringe.",
+        images: [
+            "luxe-noir-blue-detail-1.png",
+            "luxe-noir-blue-detail-2.png",
+            "luxe-noir-blue-detail-3.png",
+            "luxe-noir-blue-detail-4.png",
+        ]
+    },
+
+    "luxe-noir-white": {
+        id: "luxe-noir-white",
+        gender: "women",
+        name: "Luxe Noir Shawl (White)",
+        group: "Luxe Noir Shawl",
+        color: "White",
+        variantColors: ["Black", "White", "Blue"],
+        price: 2950,
+        folder: "luxe-noir-white",
+        card: "luxe-noir-white-card.png",
+        description: "White women's shawl with an ornate gold-toned border and fringe.",
+        images: [
+            "luxe-noir-white-detail-1.png",
+            "luxe-noir-white-detail-2.png",
+            "luxe-noir-white-detail-3.png",
+            "luxe-noir-white-detail-4.png",
+        ]
+    },
+
     "gulposh-cutwork": {
         id: "gulposh-cutwork",
         gender: "women",
