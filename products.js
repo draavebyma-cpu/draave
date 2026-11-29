@@ -193,6 +193,24 @@ const collections = {
         ]
     },
 
+    "zehr-e-pashmina-blue": {
+        id: "zehr-e-pashmina-blue",
+        gender: "women",
+        name: "Zehr-e-Pashmina Shawl (Blue)",
+        group: "Zehr-e-Pashmina Shawl",
+        color: "Blue",
+        variantColors: ["Blue"],
+        price: 5450,
+        folder: "zehr-e-pashmina",
+        card: "zehr-e-pashmina-blue-card.png",
+        description: "Blue Zehr-e-Pashmina shawl with an ornate woven design.",
+        images: [
+            "zehr-e-pashmina-blue-detail-1.png",
+            "zehr-e-pashmina-blue-detail-2.png",
+            "zehr-e-pashmina-blue-detail-3.png",
+        ]
+    },
+
     "gulposh-cutwork": {
         id: "gulposh-cutwork",
         gender: "women",

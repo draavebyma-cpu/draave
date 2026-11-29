@@ -288,6 +288,9 @@ function buildShawlMenu(panelId, gender) {
 
         const items = group.items;
         const colors = [];
+        const hasConfiguredVariants = items.some(function (product) {
+            return Array.isArray(product.variantColors);
+        });
 
         items.forEach(function (product) {
             (product.variantColors || [product.color || product.name]).forEach(function (color) {
@@ -298,7 +301,7 @@ function buildShawlMenu(panelId, gender) {
         });
 
         // A single shawl without configured color choices -> a single row
-        if (items.length === 1 && colors.length === 1) {
+        if (items.length === 1 && !hasConfiguredVariants) {
 
             const product = items[0];
 
