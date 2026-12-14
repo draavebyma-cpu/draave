@@ -145,7 +145,7 @@ const collections = {
         variantColors: ["Black", "White", "Blue"],
         price: 2950,
         folder: "luxe-noir",
-        card: "luxe-noir-black-card.png",
+        card: "luxe-noir-black-detail-1.png",
         description: "Black women's shawl with an ornate gold-toned border and fringe.",
         images: [
             "luxe-noir-black-detail-1.png",
@@ -164,7 +164,7 @@ const collections = {
         variantColors: ["Black", "White", "Blue"],
         price: 2950,
         folder: "luxe-noir-blue",
-        card: "luxe-noir-blue-card.png",
+        card: "luxe-noir-blue-detail-1.png",
         description: "Blue women's shawl with an ornate gold-toned border and fringe.",
         images: [
             "luxe-noir-blue-detail-1.png",
@@ -183,7 +183,7 @@ const collections = {
         variantColors: ["Black", "White", "Blue"],
         price: 2950,
         folder: "luxe-noir-white",
-        card: "luxe-noir-white-card.png",
+        card: "luxe-noir-white-detail-1.png",
         description: "White women's shawl with an ornate gold-toned border and fringe.",
         images: [
             "luxe-noir-white-detail-1.png",
@@ -202,7 +202,7 @@ const collections = {
         variantColors: ["Blue"],
         price: 5450,
         folder: "zehr-e-pashmina",
-        card: "zehr-e-pashmina-blue-card.png",
+        card: "zehr-e-pashmina-blue-detail-1.png",
         description: "Blue Zehr-e-Pashmina shawl with an ornate woven design.",
         images: [
             "zehr-e-pashmina-blue-detail-1.png",

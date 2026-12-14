@@ -309,7 +309,11 @@ function buildPhotoCard(shawl, file, number) {
 
 if (single) {
 
-    const pictureFiles = [single.card].concat(single.images);
+    const pictureFiles = [single.card].concat(
+        single.images.filter(function (file) {
+            return file !== single.card;
+        })
+    );
     const detailLayout = document.createElement("div");
     detailLayout.className = "product-detail-layout";
 
