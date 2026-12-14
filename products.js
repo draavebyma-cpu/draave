@@ -136,6 +136,57 @@ const collections = {
         ]
     },
 
+    "stellera-moonlit-velvet-black": {
+        id: "stellera-moonlit-velvet-black",
+        gender: "women",
+        name: "Stellera Moonlit Velvet Shawl (Black)",
+        group: "Stellera Moonlit Velvet",
+        color: "Black",
+        price: 3450,
+        folder: "stellera-moonlit-velvet",
+        card: "stellera-moonlit-velvet-black-1.png",
+        description: "Stellera Moonlit Velvet shawl in black.",
+        images: [
+            "stellera-moonlit-velvet-black-1.png",
+            "stellera-moonlit-velvet-black-2.png",
+            "stellera-moonlit-velvet-black-3.png",
+        ]
+    },
+
+    "stellera-moonlit-velvet-maroon": {
+        id: "stellera-moonlit-velvet-maroon",
+        gender: "women",
+        name: "Stellera Moonlit Velvet Shawl (Maroon)",
+        group: "Stellera Moonlit Velvet",
+        color: "Maroon",
+        price: 3450,
+        folder: "stellera-moonlit-velvet",
+        card: "stellera-moonlit-velvet-maroon-1.png",
+        description: "Stellera Moonlit Velvet shawl in maroon.",
+        images: [
+            "stellera-moonlit-velvet-maroon-1.png",
+            "stellera-moonlit-velvet-maroon-2.png",
+            "stellera-moonlit-velvet-maroon-3.png",
+        ]
+    },
+
+    "stellera-moonlit-velvet-blue": {
+        id: "stellera-moonlit-velvet-blue",
+        gender: "women",
+        name: "Stellera Moonlit Velvet Shawl (Blue)",
+        group: "Stellera Moonlit Velvet",
+        color: "Blue",
+        price: 3450,
+        folder: "stellera-moonlit-velvet",
+        card: "stellera-moonlit-velvet-blue-1.png",
+        description: "Stellera Moonlit Velvet shawl in blue.",
+        images: [
+            "stellera-moonlit-velvet-blue-1.png",
+            "stellera-moonlit-velvet-blue-2.png",
+            "stellera-moonlit-velvet-blue-3.png",
+        ]
+    },
+
     "luxe-noir-black": {
         id: "luxe-noir-black",
         gender: "women",
