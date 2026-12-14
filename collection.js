@@ -2,10 +2,10 @@
 // DRAAVEBYMA - COLLECTION PAGE
 //
 //   collection.html?c=women  /  ?c=men  /  ?c=all
-//       -> a card for every shawl, using its main card picture
+//       -> a card for every shawl, using its first product photo
 //
 //   collection.html?c=<shawl id>
-//       -> the shawl's main card picture with all its other
+//       -> the shawl's first product photo with all its other
 //          pictures shown underneath it
 //
 // Everything is read from products.js
@@ -189,7 +189,7 @@ function buildProductCard(shawl) {
     const card = document.createElement("div");
     card.className = "product-card";
 
-    // The main card picture
+    // The main product photo
     const photo = document.createElement("div");
     photo.className = "product-photo";
 
@@ -249,7 +249,7 @@ if (shawls.length > 0) {
 
 
 // ==========================================
-// 6. ONE SHAWL (its card picture, then its other pictures)
+// 6. ONE SHAWL (its first product photo, then the others)
 // ==========================================
 
 function buildPhotoCard(shawl, file, number) {

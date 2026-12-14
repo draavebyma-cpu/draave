@@ -23,7 +23,7 @@ const whatsappNumber = "923253113232";
 //   name         the name shown on the page
 //   price        the price in PKR (no "Rs." and no commas)
 //   folder       the folder inside "images" where its pictures are saved
-//   card         the main card picture (the Instagram / Post image)
+//   card         the first product photo used as the cover image
 //   description  one short line shown under the title (can be empty "")
 //   images       the other pictures of this shawl, shown under the card
 //   group        the shawl name WITHOUT the colour, used in the side menu.
@@ -34,7 +34,7 @@ const whatsappNumber = "923253113232";
 //
 // HOW TO ADD A SHAWL
 //   1. Put its pictures in:  images/<folder>/
-//   2. Add an entry below with the same folder name, its card picture
+//   2. Add an entry below with the same folder name, its first product photo
 //      and its other pictures. The file names must match exactly.
 //   3. Give it a "group" (and a "color" if it has more than one colour).
 //      The side menu and the collection page are built from this file,
@@ -49,7 +49,7 @@ const collections = {
         color: "Mahroon",
         price: 3400,
         folder: "velvet-mahroon",
-        card: "velvet-mahroon-card.jpg",
+        card: "velvet-mahroon-1.jpg",
         description: "Rich velvet shawl in mahroon with four-sided lace.",
         images: [
             "velvet-mahroon-1.jpg",
@@ -71,7 +71,7 @@ const collections = {
         color: "Brown",
         price: 3400,
         folder: "velvet-chocolate",
-        card: "velvet-chocolate-card.jpg",
+        card: "velvet-chocolate-1.jpg",
         description: "Rich velvet shawl in warm brown with four-sided lace.",
         images: [
             "velvet-chocolate-1.jpg",
@@ -95,7 +95,7 @@ const collections = {
         color: "Blue",
         price: 3400,
         folder: "velvet-dark-blue",
-        card: "velvet-dark-blue-card.jpg",
+        card: "velvet-dark-blue-1.jpg",
         description: "Rich velvet shawl in deep blue with four-sided lace.",
         images: [
             "velvet-dark-blue-1.jpg",
@@ -118,7 +118,7 @@ const collections = {
         color: "Mungiya",
         price: 3400,
         folder: "velvet-mungiya",
-        card: "velvet-mungiya-card.jpg",
+        card: "velvet-mungiya-1.jpg",
         description: "Rich velvet shawl in mungiya with four-sided lace.",
         images: [
             "velvet-mungiya-1.jpg",
@@ -218,7 +218,7 @@ const collections = {
         group: "Gulposh Cutwork Shawl",
         price: 3000,
         folder: "gulposh-cutwork",
-        card: "gulposh-cutwork-card.jpg",
+        card: "gulposh-cutwork-1.jpg",
         description: "Gulposh cutwork shawl in laser-cut wool.",
         images: [
             "gulposh-cutwork-1.jpg",
@@ -246,7 +246,7 @@ const collections = {
         group: "Aureus Sequence Shawl",
         price: 3500,
         folder: "sequence",
-        card: "sequence-card.jpg",
+        card: "sequence-1.jpg",
         description: "Aureus sequence shawl in 72-wool with shimmering sequins.",
         images: [
             "sequence-1.jpg",
@@ -270,7 +270,7 @@ const collections = {
         group: "Kani Shawl",
         price: 5000,
         folder: "kani",
-        card: "kani-card.jpg",
+        card: "kani-1.jpg",
         description: "Kani wool shawl with a woven floral pattern.",
         images: [
             "kani-1.jpg",
@@ -293,7 +293,7 @@ const collections = {
         group: "Multani Diamond Shawl",
         price: 1990,
         folder: "multani-karalak",
-        card: "multani-karalak-card.jpg",
+        card: "multani-karalak-1.jpg",
         description: "Multani diamond shawl in soft wool.",
         images: [
             "multani-karalak-1.jpg",
@@ -317,7 +317,7 @@ const collections = {
         group: "Legacy Booti Shawl",
         price: 4000,
         folder: "booty",
-        card: "booty-card.jpg",
+        card: "booty-1.jpg",
         description: "Legacy booti shawl in warm winter wool.",
         images: [
             "booty-1.jpg",
@@ -341,7 +341,7 @@ const collections = {
         group: "Ajrak Siya Shawl",
         price: 4500,
         folder: "ajrak-siyah",
-        card: "ajrak-siyah-card.jpg",
+        card: "ajrak-siyah-1.jpg",
         description: "Ajrak siya shawl in soft wool.",
         images: [
             "ajrak-siyah-1.jpg",
@@ -367,7 +367,7 @@ const collections = {
         group: "Naqsha-e-Zari Shawl",
         price: 4000,
         folder: "naqsha-e-zari",
-        card: "naqsha-e-zari-card.jpg",
+        card: "naqsha-e-zari-1.jpg",
         description: "Naqsha-e-zari shawl, handmade in wool.",
         images: [
             "naqsha-e-zari-1.jpg",
@@ -393,7 +393,7 @@ const collections = {
         group: "Sitara Luxe Shawl",
         price: 5200,
         folder: "sitara-luxe",
-        card: "sitara-luxe-card.jpg",
+        card: "sitara-luxe-1.jpg",
         description: "Sitara luxe shawl in premium wool.",
         images: [
             "sitara-luxe-1.jpg",
@@ -427,7 +427,7 @@ const collections = {
         color: "Blue",
         price: 1990,
         folder: "regal-drape",
-        card: "regal-drape-card.jpg",
+        card: "regal-drape-1.jpg",
         description: "Regal drape shawl in soft winter wool.",
         images: [
             "regal-drape-1.jpg",
@@ -445,7 +445,7 @@ const collections = {
         color: "Maroon",
         price: 1990,
         folder: "royal-drape",
-        card: "royal-drape-card.jpg",
+        card: "royal-drape-1.jpg",
         description: "Royal drape shawl in soft winter wool.",
         images: [
             "royal-drape-1.jpg",
@@ -466,7 +466,7 @@ const collections = {
         color: "White",
         price: 2500,
         folder: "safaid-dastoor",
-        card: "safaid-dastoor-card.jpg",
+        card: "safaid-dastoor-1.jpg",
         description: "Safaid dastoor in warm winter wool.",
         images: [
             "safaid-dastoor-1.jpg",
@@ -484,7 +484,7 @@ const collections = {
         color: "Black",
         price: 2500,
         folder: "blanc-dastoor",
-        card: "blanc-dastoor-card.jpg",
+        card: "blanc-dastoor-1.jpg",
         description: "Black dastoor in warm winter wool.",
         images: [
             "blanc-dastoor-1.jpg",
@@ -505,7 +505,7 @@ const collections = {
         color: "Pearl",
         price: 3450,
         folder: "pearl-semi-luxe",
-        card: "pearl-semi-luxe-card.jpg",
+        card: "pearl-semi-luxe-1.jpg",
         description: "Pearl semi-luxe shawl for men.",
         images: [
             "pearl-semi-luxe-1.jpg",
@@ -527,7 +527,7 @@ const collections = {
         color: "Ivory",
         price: 2950,
         folder: "ivory-semi-luxe",
-        card: "ivory-semi-luxe-card.jpg",
+        card: "ivory-semi-luxe-1.jpg",
         description: "Ivory semi-luxe shawl for men.",
         images: [
             "ivory-semi-luxe-1.jpg",
@@ -547,7 +547,7 @@ const collections = {
         group: "Pure Wool Atabad",
         price: 2999,
         folder: "atabad",
-        card: "atabad-card.jpg",
+        card: "atabad-1.jpg",
         description: "Pure wool atabad shawl for men.",
         images: [
             "atabad-1.jpg",
@@ -575,7 +575,7 @@ const collections = {
         color: "White",
         price: 4200,
         folder: "shangrilla-single",
-        card: "shangrilla-single-card.jpg",
+        card: "shangrilla-single-1.jpg",
         description: "White shangrilla shawl, single layer.",
         images: [
             "shangrilla-single-1.jpg",
@@ -600,7 +600,7 @@ const collections = {
         color: "White",
         price: 5000,
         folder: "shangrilla-double",
-        card: "shangrilla-double-card.jpg",
+        card: "shangrilla-double-1.jpg",
         description: "White shangrilla shawl, double layer.",
         images: [
             "shangrilla-double-1.jpg",
@@ -623,7 +623,7 @@ const collections = {
         color: "Black",
         price: 5000,
         folder: "shangrilla-black",
-        card: "shangrilla-black-card.jpg",
+        card: "shangrilla-black-1.jpg",
         description: "Black shangrilla shawl, double layer.",
         images: [
             "shangrilla-black-1.jpg",
@@ -666,7 +666,7 @@ const collections = {
         group: "Monarch 96 Shawl",
         price: 6000,
         folder: "monarch-96",
-        card: "monarch-96-card.jpg",
+        card: "monarch-96-1.jpg",
         description: "Monarch 96 doraless wool shawl in jet black.",
         images: [
             "monarch-96-1.jpg",
@@ -691,7 +691,7 @@ const collections = {
         color: "Blue",
         price: 2450,
         folder: "babus-blue",
-        card: "babus-blue-card.jpg",
+        card: "babus-blue-1.jpg",
         description: "Blue babusar shawl with a 3 border.",
         images: [
             "babus-blue-1.jpg",
@@ -720,7 +720,7 @@ const collections = {
         color: "Black",
         price: 2450,
         folder: "babus-black",
-        card: "babus-black-card.jpg",
+        card: "babus-black-1.jpg",
         description: "Black babusar shawl with a 3 border.",
         images: [
             "babus-black-1.jpg",
@@ -752,7 +752,7 @@ const collections = {
         color: "Black",
         price: 7000,
         folder: "swati-black",
-        card: "swati-black-card.jpg",
+        card: "swati-black-1.jpg",
         description: "Swati thandyani wool shawl in black.",
         images: [
             "swati-black-1.jpg",
@@ -771,7 +771,7 @@ const collections = {
         color: "Off White",
         price: 7000,
         folder: "swati-offwhite",
-        card: "swati-offwhite-card.jpg",
+        card: "swati-offwhite-1.jpg",
         description: "Swati thandyani wool shawl in off white.",
         images: [
             "swati-offwhite-1.jpg",
